@@ -12,7 +12,7 @@ NAAM = 'Digter'
 BESKRYF = 'Afrikaanse gedigte'
 WEBWERF = os.environ.get('WEBWERF', 'https://digter.co.za').rstrip('/')
 INSTA = 'gedigvandiedag'
-VORM = ''   # link to the submission form; "Nuwe stemme" stays hidden until this is filled in
+VORM = ''   # link to the submission form; submissions show as "coming soon" until this is filled in
 BEKEND, NUUT = 'bekend', 'nuwe stemme'
 # backgrounds, in turn, from the oldest poem to the newest
 KLEURE = ['#f5ecc2', '#b4cdc2', '#fdd4bd', '#a5c8d1', '#ebd3a2']
@@ -72,7 +72,7 @@ class Bou:
             if v or f: rye.append(f'<div class="wyd strook{"" if f else " alleen"}"><div class="vers">{"".join(v)}</div>{f}</div>'); v.clear()
         for b in bl:
             if BEELD.fullmatch(b): ry(f'<figure>{teken(b)}</figure>')
-            else: v.append('<p>' + '<br>'.join(map(e, b.splitlines())) + '</p>')
+            else: v.append('<p>' + ''.join(f'<span>{e(x)}</span>' for x in b.splitlines()) + '</p>')
         ry()
         k = ''.join(f'<p>{e(p)}</p>' for p in re.split(r'\n\s*\n', g['afd'].get('Konteks') or g['afd'].get('Van die digter', '')) if p)
         nuut = g['afdeling'] == NUUT
@@ -92,13 +92,14 @@ class Bou:
         soek = '<label>Soek <input class="soek" id="soek" type="search" placeholder="titel of digter"></label>' if vol and len(gg) > 11 else ''
         h = 'h1' if vol else 'h2'
         return f'<section class="argief"><div class="wyd"><div class="bo"><{h}>{kop or ("Bekende gedigte" if vol else "Onlangse gedigte")}</{h}>{soek}</div><ul class="rooster">{li}</ul></div></section>'
-    def knop(s):
-        return f'<a class="knop" href="{e(VORM)}">Maak die vorm oop</a>' if VORM else '<span class="knop">Maak die vorm oop</span> <small>(voorskou: die vorm word nog gekoppel)</small>'
-    def band(s):
-        return f'''<section class="blad band" style="--bg:{KLEURE[1]}"><div class="wyd opening"><div><h2>Skryf jy self?</h2><p>In Nuwe stemme plaas ons gedigte deur ons lesers. Dalk is joune volgende.</p><p><a class="knop" href="{s.pad('stuur-in')}">Stuur jou gedig in</a></p></div><figure>{teken('![](blad-en-pen.svg)', True)}</figure></div></section>'''
+    def nooi(s, diep):
+        return f'<p><a class="knop" href="{s.pad("stuur-in", diep)}">Stuur jou gedig in</a></p>' if VORM else '<p>Binnekort kan jy ook jou eie gedig instuur.</p>'
+    def band(s, nn):
+        lees_ = f'<p>“{e(nn[0]["titel"])}” deur {e(nn[0]["digter"])}</p><p><a class="knop" href="{s.pad(nn[0]["slug"])}">Lees die gedig</a></p>' if nn else '<p>Hier plaas ons gedigte deur ons lesers.</p>' + s.nooi(0)
+        return f'''<section class="blad band" style="--bg:{nn[0]["kleur"] if nn else KLEURE[1]}"><div class="wyd opening"><div><h2>Nuwe stemme</h2>{lees_}</div><figure>{teken((nn and eerste(nn[0])) or '![](blad-en-pen.svg)', True)}</figure></div></section>'''
     def stemme(s, gg, diep):
         leeg = '' if gg else '<p class="wyd leeg">Die eerste plek is nog oop.</p>'
-        return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main><div class="wyd opening"><div><h1>Nuwe stemme</h1><p>Gedigte deur ons lesers, ou hande en eerste pogings. Elke digter behou die kopiereg op sy of haar werk.</p><p><a class="knop" href="{s.pad('stuur-in', diep)}">Stuur jou gedig in</a></p></div><figure>{teken('![](blad-en-pen.svg)', True)}</figure></div>
+        return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main><div class="wyd opening"><div><h1>Nuwe stemme</h1><p>Gedigte deur ons lesers, ou hande en eerste pogings. Elke digter behou die kopiereg op sy of haar werk.</p>{s.nooi(diep)}</div><figure>{teken('![](blad-en-pen.svg)', True)}</figure></div>
 <div class="onder"></div>{s.rooster(gg, diep, kop='Ingestuurde gedigte') if gg else leeg}</main></div>'''
     def stuur(s, diep):
         return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main class="wyd oor"><h1>Stuur jou gedig in</h1>
@@ -107,24 +108,24 @@ class Bou:
 <h2>Die gedig bly joune</h2><p>Jy behou die kopiereg. Jy gee Digter net toestemming om die gedig met jou naam of skuilnaam op hierdie webwerf en op @{INSTA} te plaas. Verander jy later van plan? Laat weet ons, dan haal ons dit af.</p>
 <h2>Wat gebeur dan?</h2><p>’n Mens lees elke gedig voordat iets verskyn. Ons kan nie alles plaas nie, maar ons laat weet jou as ons joune kies. Ons verander niks sonder om jou te vra nie.</p>
 <p>Ons gebruik jou e-posadres net om jou oor jou gedig te kontak. Dit verskyn nooit op die webwerf nie.</p>
-<p class="aksie">{s.knop()}</p></main></div>'''
+<p class="aksie"><a class="knop" href="{e(VORM)}">Maak die vorm oop</a></p></main></div>'''
     def oor(s, diep):
         return f'''<div class="blad">{s.kop('oor', diep)}<main class="wyd oor"><h1>Oor Digter</h1>
 <p>’n Groeiende versameling Afrikaanse gedigte, elk met ’n klein bietjie konteks en ’n stil lyntekening. Van ou volksverse tot die groot digters van die vorige eeu.</p>
-<h2>Watter gedigte?</h2><p>Ons plaas net volledige gedigte wat in die publieke domein is, of waarvoor ons toestemming het. As ’n reël ons ontbreek of ’n bron verkeerd is, hoor ons graag van jou.</p>{f'<h2>Nuwe stemme</h2><p>Hier plaas ons gedigte wat lesers self instuur. <a href="{s.pad("stuur-in", diep)}">Stuur gerus joune in.</a></p>' if s.nuut else ''}
+<h2>Watter gedigte?</h2><p>Ons plaas net volledige gedigte wat in die publieke domein is, of waarvoor ons toestemming het. As ’n reël ons ontbreek of ’n bron verkeerd is, hoor ons graag van jou.</p>{f'<h2>Nuwe stemme</h2><p>Hier plaas ons gedigte wat ons lesers self skryf.</p>' + s.nooi(diep) if s.nuut else ''}
 <h2>Kontak</h2><p>Stuur ’n boodskap aan <a href="https://www.instagram.com/{INSTA}/">@{INSTA}</a> op Instagram. Is jy ’n regtehouer en het jy ’n vraag oor ’n gedig? Laat weet ons, dan kyk ons dadelik daarna.</p></main></div>'''
 
 def bladsye(b, gg, nn):
     """(path, title, description, body, image). gg: known poems, nn: submitted poems"""
     d = 0 if b.een else 1; g = gg[0]
-    yield '', f'{NAAM} – {BESKRYF}', "’n Groeiende versameling Afrikaanse gedigte, met konteks en lyntekeninge.", b.gedig(g, 0) + (b.rooster(gg[:9], 0) if len(gg) > 1 else '') + (b.band() if b.nuut else ''), g.get('beeld')
+    yield '', f'{NAAM} – {BESKRYF}', "’n Groeiende versameling Afrikaanse gedigte, met konteks en lyntekeninge.", b.gedig(g, 0) + (b.rooster(gg[:9], 0) if len(gg) > 1 else '') + (b.band(nn) if b.nuut else ''), g.get('beeld')
     for lys in (gg, nn):
         for i, x in enumerate(lys):
             yield x['slug'], f"{x['titel']} – {onder(x)} | {NAAM}", x.get('kort', ''), b.gedig(x, d, '-', lys[i+1] if i+1 < len(lys) else None, lys[i-1] if i else None), x.get('beeld')
     yield 'bekende-gedigte', f'Bekende gedigte | {NAAM}', 'Volksverse en gedigte deur bekende Afrikaanse digters.', f'<div class="blad" style="--bg:#fff">{b.kop("bekende-gedigte", d)}<main>{b.rooster(gg, d, True)}</main></div>', None
     if b.nuut:
         yield 'nuwe-stemme', f'Nuwe stemme | {NAAM}', 'Afrikaanse gedigte deur ons lesers.', b.stemme(nn, d), None
-        yield 'stuur-in', f'Stuur jou gedig in | {NAAM}', 'Stuur jou eie Afrikaanse gedig vir Digter in.', b.stuur(d), None
+        if VORM: yield 'stuur-in', f'Stuur jou gedig in | {NAAM}', 'Stuur jou eie Afrikaanse gedig vir Digter in.', b.stuur(d), None
     yield 'oor', f'Oor – {BESKRYF} | {NAAM}', 'Oor hierdie versameling Afrikaanse gedigte.', b.oor(d), None
 
 SOEK = '''<script>{const s=document.getElementById('soek');if(s)s.addEventListener('input',()=>{const q=s.value.trim().toLowerCase();document.querySelectorAll('.rooster li').forEach(l=>l.hidden=!(l.dataset.s||'').includes(q))})}</script>'''
@@ -139,16 +140,15 @@ def main():
         if x: sys.exit(f'two poems share the same {wat}: {", ".join(x)}')
     dub([g['slug'] for g in alles] + ['bekende-gedigte', 'nuwe-stemme', 'stuur-in', 'oor', 'fonts', 'beelde'], 'name')
     dub([g['datum'] for g in bek], 'date')
-    def kies(lys):
-        for i, g in enumerate(reversed(lys)): g['kleur'] = KLEURE[i % 5]
+    def kies(lys, begin=0):
+        for i, g in enumerate(reversed(lys)): g['kleur'] = KLEURE[(i + begin) % 5]
         return [g for g in lys if g['datum'] <= nou]
-    gg, nn = kies(bek) or bek[-1:], kies(nuw)    # before launch: show the first poem
+    gg, nn = kies(bek) or bek[-1:], kies(nuw, 3)    # before launch: show the first poem
     if not gg: sys.exit('no poems in gedigte/')
-    if nn and not VORM: sys.exit('there are submitted poems, but VORM (the form link) is empty')
     U = R/'_site'; shutil.rmtree(U, ignore_errors=True); U.mkdir()
     for x in ('fonts', 'beelde'): shutil.copytree(R/x, U/x)
     shutil.copy(R/'styl.css', U); (U/'.nojekyll').touch()
-    b = Bou(False, bool(VORM)); urls = []
+    b = Bou(False, bool(VORM or nn)); urls = []
     for pad, t, kort, lyf, beeld in bladsye(b, gg, nn):
         p = '../' if pad else ''; url = f'{WEBWERF}/{pad + "/" if pad else ""}'; urls.append(url)
         og = f'<meta property="og:image" content="{WEBWERF}/beelde/{e(beeld)}">' if beeld else ''
@@ -163,7 +163,7 @@ def main():
     it = ''.join(f'<item><title>{e(g["titel"])}</title><link>{WEBWERF}/{g["slug"]}/</link><guid>{WEBWERF}/{g["slug"]}/</guid><pubDate>{g["datum"]:%d %b %Y} 00:00:00 +0200</pubDate><description>{e(g.get("kort", ""))}</description></item>' for g in sorted(gg + nn, key=lambda g: g['datum'], reverse=True)[:30])
     (U/'voer.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{NAAM}</title><link>{WEBWERF}/</link><description>’n Groeiende versameling Afrikaanse gedigte</description>{it}</channel></rss>', 'utf-8')
     if a.voorskou:
-        b = Bou(True, True); css = re.sub(r'url\((fonts/.+?)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((R/m[1]).read_bytes()).decode() + ')', (R/'styl.css').read_text('utf-8'))
+        b = Bou(True, bool(VORM or nn)); css = re.sub(r'url\((fonts/.+?)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode((R/m[1]).read_bytes()).decode() + ')', (R/'styl.css').read_text('utf-8'))
         if a.voorbeeld: x = lees(Path(a.voorbeeld)); x['kleur'] = KLEURE[2]; nn = [x] + nn
         sek = ''.join(f'<div data-p="{p or "nuutste"}"{" hidden" if p else ""}>{l}</div>' for p, _, _, l, _ in bladsye(b, gg, nn))
         Path(a.voorskou).write_text(f'''<!DOCTYPE html>

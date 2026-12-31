@@ -24,7 +24,7 @@ This repository is public: anyone can read files for future dates too.
 
 ## Poems sent in by readers
 
-Put the link to the submission form in `VORM` at the top of `bou.py`. The "Nuwe stemme" section stays hidden until then.
+Put the link to the submission form in `VORM` at the top of `bou.py`. Until then, the site says that submissions open soon. The "Nuwe stemme" section shows once there is a form or a submitted poem.
 
 For each poem you accept, use `afdeling: nuwe stemme`, `regte: toestemming` and, for example, `toestemming: form, 2027-01-05`. A `## Van die digter` section is optional. Never put an email address or a real name behind a pen name in these files, because the repository is public.
 

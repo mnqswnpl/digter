@@ -26,6 +26,7 @@ h2{font-size:clamp(1.6rem,4vw,2.2rem)}
 .datum{margin-bottom:1rem}
 .strook{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;align-items:end;padding-top:clamp(3rem,8vw,6rem)}
 .vers{display:grid;gap:1.75rem;align-self:start;font-size:clamp(1.2rem,2.3vw,1.5rem);line-height:1.5;padding-bottom:8.5rem}
+.vers span{display:block;padding-left:1.2em;text-indent:-1.2em}
 figure{margin:0}
 figure svg{display:block;width:100%;height:auto;max-height:26rem;overflow:visible}
 .opening svg{max-height:30rem}
