@@ -1,0 +1,58 @@
+@font-face{font-family:Vollkorn;font-weight:400;font-display:swap;src:url(fonts/vollkorn-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Vollkorn;font-weight:500;font-display:swap;src:url(fonts/vollkorn-latin-500-normal.woff2) format("woff2")}
+:root{--ink:#34454c;--lyn:#71502f;--salm:#d8a37b;--room:#f5ecc2;--bg:#f5ecc2}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.6 Vollkorn,Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8.5vw,5.2rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.wyd{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.blad{background:var(--bg);overflow-x:clip}
+.kop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:1.25rem}
+.kop .merk{font-weight:500;font-size:1.5rem;gap:.6em;align-items:baseline}.kop .merk span{font-weight:400;font-size:1.05rem}
+.kop a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.kop a:hover{text-decoration:underline}
+.kop nav{display:flex;gap:1.5rem}
+.kop [aria-current]{text-decoration:underline}
+.opening{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;align-items:end;padding-top:clamp(2rem,6vw,5rem)}
+.opening>div:first-child{align-self:start;padding-bottom:4rem}
+.opening h1+p{margin-top:1rem;font-size:1.25rem}
+.datum{margin-bottom:1rem}
+.strook{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;align-items:end;padding-top:clamp(3rem,8vw,6rem)}
+.vers{display:grid;gap:1.75rem;align-self:start;font-size:clamp(1.2rem,2.3vw,1.5rem);line-height:1.5;padding-bottom:8.5rem}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;max-height:26rem;overflow:visible}
+.opening svg{max-height:30rem}
+.strook figure{max-width:25rem;width:100%;justify-self:center}
+.lees{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem 5rem;padding-block:clamp(4rem,9vw,7rem)}
+.lees p{max-width:36rem}.lees p+p,.lees h2+*{margin-top:1.1rem}
+dt{font-weight:500}dd+dt{margin-top:.8rem}
+.regte{margin-top:2rem!important;font-size:1rem}
+.blaai{display:flex;justify-content:space-between;gap:2rem;padding-bottom:3rem}
+.argief{background:#fff;padding-block:clamp(3rem,7vw,5rem)}
+.argief .bo{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;justify-content:space-between;margin-bottom:1.75rem}
+.rooster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.8vw,10px)}
+.rooster li{aspect-ratio:4/5;background:var(--bg);position:relative;overflow:hidden}
+.rooster a{position:absolute;inset:0;padding:clamp(.6rem,2.4vw,1.6rem);display:flex;flex-direction:column;text-decoration:none}
+.rooster strong{font-weight:500;font-size:clamp(1rem,3.1vw,2rem);line-height:1.08}
+.rooster small{font-size:clamp(.8rem,1.5vw,1rem);margin-top:.35em}
+.rooster svg{margin-top:auto;width:100%;height:auto;max-height:50%;overflow:visible}
+.rooster a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.soek{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--ink);min-height:44px;width:min(100%,18rem);border-radius:0}
+.oor{padding-block:clamp(2rem,6vw,5rem) clamp(4rem,10vw,8rem)}
+.oor p{max-width:38rem;font-size:1.25rem;margin-top:1.4rem}.oor h2{margin-top:3rem}
+.voet{background:var(--ink);color:var(--room);padding-block:2.5rem}
+.voet .wyd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
+@media(max-width:46rem){
+.opening,.strook,.lees{grid-template-columns:minmax(0,1fr)}
+.opening>div:first-child{padding-bottom:0}.opening figure{margin-top:1.5rem}
+.rooster{grid-template-columns:repeat(2,minmax(0,1fr))}.rooster strong{font-size:1.25rem}
+.vers{padding-bottom:2.5rem}
+.strook figure{max-width:19rem}
+.rooster svg{max-height:42%}
+}
