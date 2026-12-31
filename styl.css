@@ -49,7 +49,15 @@ dt{font-weight:500}dd+dt{margin-top:.8rem}
 .oor p{max-width:38rem;font-size:1.25rem;margin-top:1.4rem}.oor h2{margin-top:3rem}
 .voet{background:var(--ink);color:var(--room);padding-block:2.5rem}
 .voet .wyd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
+.strook.alleen{grid-template-columns:minmax(0,1fr)}.strook.alleen .vers{padding-bottom:0}
+.rooster span{margin-top:auto;font-size:clamp(.95rem,1.7vw,1.2rem);line-height:1.35}
+.knop{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.4rem;background:var(--ink);color:var(--room);text-decoration:none;font-weight:500}
+a.knop:hover{text-decoration:underline}
+.opening p+p,.opening h2+p{margin-top:1.4rem}.opening h2+p{font-size:1.25rem;max-width:28rem}.opening h1+p{max-width:32rem}
+.band{padding-bottom:3.5rem}.onder{height:3.5rem}.leeg{padding-bottom:5rem;font-size:1.25rem}
+.oor ul{max-width:38rem;font-size:1.25rem;margin:1.4rem 0 0;padding-left:1.2em}.oor li+li{margin-top:.5rem}.oor .aksie{margin-top:3rem}
 @media(max-width:46rem){
+.kop nav{gap:1.15rem}
 .opening,.strook,.lees{grid-template-columns:minmax(0,1fr)}
 .opening>div:first-child{padding-bottom:0}.opening figure{margin-top:1.5rem}
 .rooster{grid-template-columns:repeat(2,minmax(0,1fr))}.rooster strong{font-size:1.25rem}

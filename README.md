@@ -12,6 +12,7 @@ A growing collection of Afrikaans poems. The site is plain HTML, built by one Py
 |---|---|
 | `titel`, `digter`, `datum` | Required |
 | `regte` | `publieke domein` or `toestemming` |
+| `afdeling` | `bekend` (the default) or `nuwe stemme` for poems sent in by readers |
 | `oorlede` | Year the poet died. Required for `publieke domein`, unless `digter` is `Anoniem` |
 | `toestemming` | Who gave permission, and when. Required for `regte: toestemming` |
 | `soort` | Shown instead of the poet's name, such as "Anonieme volkspoësie" |
@@ -20,6 +21,12 @@ A growing collection of Afrikaans poems. The site is plain HTML, built by one Py
 The build stops if the rights are unclear, or if the poet died too recently for the 70-year rule. It cannot check who translated or edited a text, or poems first published after the poet's death, so check those yourself.
 
 This repository is public: anyone can read files for future dates too.
+
+## Poems sent in by readers
+
+Put the link to the submission form in `VORM` at the top of `bou.py`. The "Nuwe stemme" section stays hidden until then.
+
+For each poem you accept, use `afdeling: nuwe stemme`, `regte: toestemming` and, for example, `toestemming: form, 2027-01-05`. A `## Van die digter` section is optional. Never put an email address or a real name behind a pen name in these files, because the repository is public.
 
 ## Preview
 
