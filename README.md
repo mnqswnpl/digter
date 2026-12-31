@@ -15,7 +15,7 @@ A growing collection of Afrikaans poems. The site is plain HTML, built by one Py
 | `oorlede` | Year the poet died. Required for `publieke domein`, unless `digter` is `Anoniem` |
 | `toestemming` | Who gave permission, and when. Required for `regte: toestemming` |
 | `soort` | Shown instead of the poet's name, such as "Anonieme volkspoësie" |
-| `bron`, `kort`, `beeld` | Source book, one-line description, cover image |
+| `bron`, `kort`, `beeld` | Source book (title between `*stars*` for italics), one-line description, cover image |
 
 The build stops if the rights are unclear, or if the poet died too recently for the 70-year rule. It cannot check who translated or edited a text, or poems first published after the poet's death, so check those yourself.
 

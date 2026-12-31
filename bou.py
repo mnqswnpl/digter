@@ -72,7 +72,7 @@ class Bou:
         k = ''.join(f'<p>{e(p)}</p>' for p in re.split(r'\n\s*\n', g['afd'].get('Konteks', '')) if p)
         w = ''.join('<dt>{}</dt><dd>{}</dd>'.format(*(e(x.strip()) for x in r.split(':', 1))) for r in g['afd'].get('Woorde', '').splitlines() if ':' in r)
         reg = '<em>In die publieke domein.</em>' if g['regte'] == 'publieke domein' else f"<em>Met toestemming: {e(g['toestemming'])}.</em>"
-        if g.get('bron'): reg = f"Bron: {e(g['bron'])}. " + reg
+        if g.get('bron'): reg = 'Bron: ' + re.sub(r'\*(.+?)\*', r'<cite>\1</cite>', e(g['bron'])) + '.<br>' + reg
         bla = ''.join(f'<a href="{s.pad(x["slug"], diep)}">{t}: {e(x["titel"])}</a>' for x, t in ((vorige, 'Vorige'), (volgende, 'Volgende')) if x)
         return f'''<div class="blad" style="--bg:{g['kleur']}">{s.kop(hier, diep)}<main>
 <article><div class="wyd opening"><div><p class="datum"><time datetime="{g['datum']}">{datum(g['datum'])}</time></p><h1>{e(g['titel'])}</h1><p>{e(onder(g))}</p></div>{fig}</div>

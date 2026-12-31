@@ -4,7 +4,7 @@ digter: Anoniem
 soort: Anonieme volkspoësie
 datum: 2027-01-01
 regte: publieke domein
-bron:
+bron: *Voëlvug: Keur uit die Afrikaanse Poësie*, saamgestel deur A.P. Grové en S. Strydom
 kort: ’n Anonieme volksvers oor trane, ’n moeder se woorde en ’n kolperd met ’n krulstert.
 beeld: hier-sit-ek.png
 ---
