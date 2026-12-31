@@ -71,13 +71,13 @@ class Bou:
         ry()
         k = ''.join(f'<p>{e(p)}</p>' for p in re.split(r'\n\s*\n', g['afd'].get('Konteks', '')) if p)
         w = ''.join('<dt>{}</dt><dd>{}</dd>'.format(*(e(x.strip()) for x in r.split(':', 1))) for r in g['afd'].get('Woorde', '').splitlines() if ':' in r)
-        reg = 'In die publieke domein.' if g['regte'] == 'publieke domein' else f"Met toestemming: {g['toestemming']}."
-        if g.get('bron'): reg = f"Bron: {g['bron']}. " + reg
+        reg = '<em>In die publieke domein.</em>' if g['regte'] == 'publieke domein' else f"<em>Met toestemming: {e(g['toestemming'])}.</em>"
+        if g.get('bron'): reg = f"Bron: {e(g['bron'])}. " + reg
         bla = ''.join(f'<a href="{s.pad(x["slug"], diep)}">{t}: {e(x["titel"])}</a>' for x, t in ((vorige, 'Vorige'), (volgende, 'Volgende')) if x)
         return f'''<div class="blad" style="--bg:{g['kleur']}">{s.kop(hier, diep)}<main>
 <article><div class="wyd opening"><div><p class="datum"><time datetime="{g['datum']}">{datum(g['datum'])}</time></p><h1>{e(g['titel'])}</h1><p>{e(onder(g))}</p></div>{fig}</div>
 {''.join(rye)}
-<div class="wyd lees"><section>{'<h2>Oor die gedig</h2>' + k if k else ''}<p class="regte">{e(reg)}</p></section>{f'<section><h2>Woorde</h2><dl>{w}</dl></section>' if w else ''}</div></article>
+<div class="wyd lees"><section>{'<h2>Oor die gedig</h2>' + k if k else ''}<p class="regte">{reg}</p></section>{f'<section><h2>Woorde</h2><dl>{w}</dl></section>' if w else ''}</div></article>
 {f'<nav class="wyd blaai" aria-label="Ander gedigte">{bla}</nav>' if bla else ''}</main></div>'''
     def rooster(s, gg, diep, vol=False):
         """Newest first, like the Instagram grid."""

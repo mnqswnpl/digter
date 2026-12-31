@@ -1,5 +1,6 @@
 @font-face{font-family:Vollkorn;font-weight:400;font-display:swap;src:url(fonts/vollkorn-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Vollkorn;font-weight:500;font-display:swap;src:url(fonts/vollkorn-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Vollkorn;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/vollkorn-latin-400-italic.woff2) format("woff2")}
 :root{--ink:#34454c;--lyn:#71502f;--salm:#d8a37b;--room:#f5ecc2;--bg:#f5ecc2}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}

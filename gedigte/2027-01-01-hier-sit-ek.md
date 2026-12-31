@@ -47,7 +47,7 @@ Niemand weet wie hierdie verse eerste gesing of opgesê het nie. Soos baie volks
 
 Die spreker sit met trane in die oë. Sy moeder se woorde het hy vertrap, maar sy soetlief se “swakke belofte” bêre hy in sy hart. Wat oorbly, is sy saal, sy toom en sy perd.
 
-Die perd trippel, maar los “tienduisend spore op één plek”. Baie beweging, en tog kom hy nêrens nie. Miskien geld dit ook vir die ruiter.
+Die perd trippel, maar los “tienduisend spore op één plek”. Baie beweging, en tog kom hy nêrens nie. Miskien geld dit ook vir die ruiter…
 
 ## Woorde
 
