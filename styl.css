@@ -51,6 +51,7 @@ dt{font-weight:500}dd+dt{margin-top:.8rem}
 .voet{background:var(--ink);color:var(--room);padding-block:2.5rem}
 .voet .wyd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
 .strook.alleen{grid-template-columns:minmax(0,1fr)}.strook.alleen .vers{padding-bottom:0}
+.strook.midde{justify-items:center}.midde .vers{text-align:center}.midde .vers span{padding-left:0;text-indent:0}
 .rooster span{margin-top:auto;font-size:clamp(.95rem,1.7vw,1.2rem);line-height:1.35}
 .knop{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.4rem;background:var(--ink);color:var(--room);text-decoration:none;font-weight:500}
 a.knop:hover{text-decoration:underline}
