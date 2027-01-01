@@ -42,7 +42,7 @@ def lees(pad):
         fout('"regte" must be "publieke domein" or "toestemming"')
     g['slug'] = re.sub(r'^\d{4}-\d\d-\d\d-', '', pad.stem)
     dele = re.split(r'^## (.+)$', m[2], flags=re.M)
-    g['blokke'] = [b.strip() for b in re.split(r'\n\s*\n', dele[0]) if b.strip()]
+    g['blokke'] = [b.strip('\n').rstrip() for b in re.split(r'\n\s*\n', dele[0]) if b.strip()]
     g['afd'] = {dele[i].strip(): dele[i+1].strip() for i in range(1, len(dele), 2)}
     return g
 
@@ -53,6 +53,11 @@ def teken(blok, stil=False):
     return s.replace('<svg ', '<svg aria-hidden="true" ' if stil else f'<svg role="img" aria-label="{e(alt)}" ', 1)
 eerste = lambda g: next((b for b in g['blokke'] if BEELD.fullmatch(b)), None)
 onder = lambda g: g.get('soort') or g['digter']
+
+def reel(x):
+    """One line of verse; every two spaces in front indent it by one step."""
+    n = (len(x) - len(x.lstrip())) // 2
+    return f'<span{f" style={chr(34)}--i:{n}{chr(34)}" if n else ""}>{e(x.strip())}</span>'
 
 class Bou:
     def __init__(s, een, nuut): s.een, s.nuut = een, nuut
@@ -72,7 +77,7 @@ class Bou:
             if v or f: rye.append(f'<div class="wyd strook{"" if f else " alleen"}"><div class="vers">{"".join(v)}</div>{f}</div>'); v.clear()
         for b in bl:
             if BEELD.fullmatch(b): ry(f'<figure>{teken(b)}</figure>')
-            else: v.append('<p>' + ''.join(f'<span>{e(x)}</span>' for x in b.splitlines()) + '</p>')
+            else: v.append('<p>' + ''.join(reel(x) for x in b.splitlines()) + '</p>')
         ry()
         k = ''.join(f'<p>{e(p)}</p>' for p in re.split(r'\n\s*\n', g['afd'].get('Konteks') or g['afd'].get('Van die digter', '')) if p)
         nuut = g['afdeling'] == NUUT
@@ -88,7 +93,7 @@ class Bou:
 {f'<nav class="wyd blaai" aria-label="Ander gedigte">{bla}</nav>' if bla else ''}</main></div>'''
     def rooster(s, gg, diep, vol=False, kop=None):
         """Newest first, like the Instagram grid."""
-        li = ''.join(f'<li style="--bg:{g["kleur"]}" data-s="{e((g["titel"]+" "+g["digter"]).lower())}"><a href="{s.pad(g["slug"], diep)}"><strong>{e(g["titel"])}</strong><small>{e(onder(g))}</small>{teken(eerste(g), True) if eerste(g) else f'<span>{e(g["blokke"][0].splitlines()[0])}</span>'}</a></li>' for g in gg)
+        li = ''.join(f'<li style="--bg:{g["kleur"]}" data-s="{e((g["titel"]+" "+g["digter"]).lower())}"><a href="{s.pad(g["slug"], diep)}"><strong>{e(g["titel"])}</strong><small>{e(onder(g))}</small>{teken(eerste(g), True) if eerste(g) else f'<span>{e(g["blokke"][0].splitlines()[0].strip())}</span>'}</a></li>' for g in gg)
         soek = '<label>Soek <input class="soek" id="soek" type="search" placeholder="titel of digter"></label>' if vol and len(gg) > 11 else ''
         h = 'h1' if vol else 'h2'
         return f'<section class="argief"><div class="wyd"><div class="bo"><{h}>{kop or ("Bekende gedigte" if vol else "Onlangse gedigte")}</{h}>{soek}</div><ul class="rooster">{li}</ul></div></section>'

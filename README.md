@@ -5,7 +5,7 @@ A growing collection of Afrikaans poems. The site is plain HTML, built by one Py
 ## Add a poem
 
 1. Copy a file in `gedigte/` and name it `YYYY-MM-DD-short-name.md`.
-2. Fill in the header. The poem goes live on its `datum`, just after midnight in South Africa.
+2. Fill in the header. The poem goes live on its `datum`, during the night, South African time.
 3. Put its drawings in `tekeninge/` and its Instagram cover in `beelde/`.
 
 | Header | What it means |
@@ -17,6 +17,8 @@ A growing collection of Afrikaans poems. The site is plain HTML, built by one Py
 | `toestemming` | Who gave permission, and when. Required for `regte: toestemming` |
 | `soort` | Shown instead of the poet's name, such as "Anonieme volkspoësie" |
 | `bron`, `kort`, `beeld` | Source book (title between `*stars*` for italics), one-line description, cover image |
+
+To indent a line of verse, put two spaces in front of it for each step.
 
 The build stops if the rights are unclear, or if the poet died too recently for the 70-year rule. It cannot check who translated or edited a text, or poems first published after the poet's death, so check those yourself.
 
