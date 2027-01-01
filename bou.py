@@ -104,7 +104,7 @@ class Bou:
         return f'''<section class="blad band" style="--bg:{nn[0]["kleur"] if nn else KLEURE[1]}"><div class="wyd opening"><div><h2>Nuwe stemme</h2>{lees_}</div><figure>{teken((nn and eerste(nn[0])) or '![](blad-en-pen.svg)', True)}</figure></div></section>'''
     def stemme(s, gg, diep):
         leeg = '' if gg else '<p class="wyd leeg">Die eerste plek is nog oop.</p>'
-        return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main><div class="wyd opening"><div><h1>Nuwe stemme</h1><p>Gedigte deur ons lesers en hul mense, ou hande en eerste pogings. Elke digter behou die kopiereg op sy of haar werk.</p>{s.nooi(diep)}</div><figure>{teken('![](blad-en-pen.svg)', True)}</figure></div>
+        return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main><div class="wyd opening"><div><h1>Nuwe stemme</h1><p>Gedigte deur ons lesers en hul mense, van eerste pogings tot jare se skryfwerk. Elke digter behou die kopiereg op sy of haar werk.</p>{s.nooi(diep)}</div><figure>{teken('![](blad-en-pen.svg)', True)}</figure></div>
 <div class="onder"></div>{s.rooster(gg, diep, kop='Ingestuurde gedigte') if gg else leeg}</main></div>'''
     def stuur(s, diep):
         return f'''<div class="blad" style="--bg:{KLEURE[1]}">{s.kop('nuwe-stemme', diep)}<main class="wyd oor"><h1>Stuur jou gedig in</h1>
